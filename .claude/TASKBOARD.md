@@ -7,3 +7,4 @@
 
 ## Done
 - [x] Set up AGENTS.md, README.md, taskboard, and log.
+- [x] Add branch and pull request rule to AGENTS.md.
