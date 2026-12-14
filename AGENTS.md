@@ -30,3 +30,7 @@ https://www.contest.comap.org/highschool/contests/himcm/2013problems.html
 6. **Auditable AI use.** Keep a running taskboard (`.claude/TASKBOARD.md`) of
    work to be done and a log (`.claude/LOG.md`) of work that has been done.
    Update both in the same commit as the work they describe.
+
+7. **Branches and pull requests.** Every developer, human or AI, works on their
+   own branch, pushes only to that branch, and opens a pull request to `main`.
+   Never push directly to `main`.
