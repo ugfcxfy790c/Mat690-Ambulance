@@ -1,0 +1,9 @@
+# Taskboard
+
+## To do
+- [ ] Read the problem statement and agree on modeling goals.
+
+## In progress
+
+## Done
+- [x] Set up AGENTS.md, README.md, taskboard, and log.
