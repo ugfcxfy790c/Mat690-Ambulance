@@ -34,3 +34,8 @@ https://www.contest.comap.org/highschool/contests/himcm/2013problems.html
 7. **Branches and pull requests.** Every developer, human or AI, works on their
    own branch, pushes only to that branch, and opens a pull request to `main`.
    Never push directly to `main`.
+
+8. **No AI-written report prose.** In `report/`, AI agents do not write prose
+   rationale. They may add formulas, figures, tables, short factual captions,
+   and bibliography entries. Prose goes in only when the team supplies a prose
+   block, and then exactly as given.
