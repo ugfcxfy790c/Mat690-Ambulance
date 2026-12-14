@@ -8,3 +8,4 @@
 ## Done
 - [x] Set up AGENTS.md, README.md, taskboard, and log.
 - [x] Add branch and pull request rule to AGENTS.md.
+- [x] Add problem statement and data tables to `problem/`.
