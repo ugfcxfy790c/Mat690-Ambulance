@@ -16,6 +16,7 @@
 - [x] Switch report bibliography to `apacite` with the standard `bibtex` program.
 - [x] Merge expanded agent rules into AGENTS.md and add `docs/ASSUMPTIONS.md` and `docs/DECISIONS.md`.
 - [x] Coverage model for goals 1-3 (`models/coverage/`), assumptions A1-A7, and open questions.
+- [x] Plan outline for human readers (`docs/PLAN.md`).
 
 ## Open questions
 - Q1 (A1). Which way should Table 1 be read: row = ambulance's post, or column = ambulance's post? The answers for 1 and 2 ambulances differ.
