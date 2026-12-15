@@ -4,12 +4,9 @@
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
 \usepackage{booktabs}
-\usepackage[american]{babel}
-\usepackage{csquotes}
-\usepackage[style=apa,backend=biber]{biblatex}
+\usepackage[natbibapa]{apacite}
 \usepackage{hyperref}
 
-\addbibresource{references.bib}
 \graphicspath{{figures/}}
 
 \title{Emergency Medical Response}
@@ -29,7 +26,8 @@
 \input{sections/06_strengths_weaknesses}
 \input{sections/07_conclusion}
 
-\printbibliography
+\bibliographystyle{apacite}
+\bibliography{references}
 
 \clearpage
 \input{sections/08_memo}

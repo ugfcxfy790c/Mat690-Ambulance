@@ -5,7 +5,7 @@ LaTeX report, one file per section.
 - `main.tex`: preamble and section order.
 - `sections/`: one `.tex` file per section, numbered in report order.
 - `figures/`: figures included in the report.
-- `references.bib`: running bibliography in standard BibTeX format, printed in APA style.
+- `references.bib`: running bibliography in standard BibTeX format, printed in APA style with `apacite` and `bibtex`.
 
 Build with:
 
@@ -13,4 +13,4 @@ Build with:
 latexmk -pdf main.tex
 ```
 
-Requires the `biblatex-apa` package and `biber`.
+Citations use the `apacite` package with the standard `bibtex` program.

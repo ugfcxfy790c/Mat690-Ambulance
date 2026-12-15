@@ -10,3 +10,4 @@
 - [x] Add branch and pull request rule to AGENTS.md.
 - [x] Add problem statement and data tables to `problem/`.
 - [x] Set up `report/` skeleton and add rule 8 (no AI-written report prose).
+- [x] Switch report bibliography to `apacite` with the standard `bibtex` program.
