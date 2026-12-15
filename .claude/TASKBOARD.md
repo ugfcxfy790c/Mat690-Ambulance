@@ -7,6 +7,7 @@
 - [ ] Read the problem statement and agree on modeling goals.
 
 ## In progress
+- [ ] Plan outline for human readers (`docs/PLAN.md`). Claimed by Claude (claude/wizardly-mayer-rabrtr).
 
 ## Done
 - [x] Set up AGENTS.md, README.md, taskboard, and log.
