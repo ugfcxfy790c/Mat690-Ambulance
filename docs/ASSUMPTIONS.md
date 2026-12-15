@@ -1,3 +1,24 @@
 # Assumptions
 
 Every assumption and modeling decision, numbered A1, A2, ..., each with a justification. See `AGENTS.md`.
+
+**A1. An ambulance posted in zone $i$ reaches zone $j$ in $t_{ij}$, the entry in row $i$, column $j$ of Table 1.**
+Justification: Table 1's caption reads "travel times from Zone i to Zone j", with rows labeled by zone $i$, and an ambulance travels from its post to the call. Table 1 is not symmetric, so the reverse reading gives different answers for 1 and 2 ambulances (see `models/coverage/README.md`). Open question for the team.
+
+**A2. A resident is covered if travel time is at most 8 minutes, including exactly 8.**
+**Unverified.** The problem says "within 8 minutes" without saying whether the limit is included. Sensitivity: with 8 excluded, the best 2-ambulance coverage falls from 270,000 to 220,000 (row reading). Open question for the team.
+
+**A3. Response time is the Table 1 travel time; dispatch and preparation time are ignored.**
+Justification: the problem defines the goal using Table 1 travel times and gives no other times. Sensitivity: adding 1 or 2 minutes to every travel time is reported in `models/coverage/README.md`.
+
+**A4. Every resident of zone $j$ is reached in the same time, $t_{ij}$.**
+**Unverified.** Table 1 gives only zone-to-zone averages, so finer travel times are not available. Residents far from a zone's center may take longer; the added-delay check in A3 shows the effect of uniformly longer times.
+
+**A5. At most one ambulance is posted per zone.**
+Justification (derivation): a second ambulance in the same zone reaches exactly the same zones as the first, so it cannot increase coverage. Allowing it cannot change the best coverage.
+
+**A6. Posted ambulances are available when a call arrives.**
+Justification: the problem handles unavailable ambulances by reducing the number posted (goals 2 and 3), so each goal is modeled with the stated number of available ambulances.
+
+**A7. Optimal placements are found by checking every set of station zones.**
+Justification: there are only 41 sets (20 + 15 + 6), so checking all of them is fast and gives the exact optimum. It is simpler than any optimization algorithm.

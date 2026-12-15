@@ -1,0 +1,13 @@
+direction,station_zone,zones_covered,population_covered
+row,1,1 2,130000
+row,2,1 2 3,160000
+row,3,3 5 6,85000
+row,4,3 4,85000
+row,5,4 5 6,110000
+row,6,3 5 6,85000
+column,1,1 2,130000
+column,2,1 2,130000
+column,3,2 3 4 6,185000
+column,4,4 5,90000
+column,5,3 5 6,85000
+column,6,3 5 6,85000
