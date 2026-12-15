@@ -7,3 +7,4 @@
 | 2026-12-14 | Claude | Added problem/ with the Problem A statement (copied from the COMAP page) and Tables 1 and 2 as CSV. Only the problem page was read. |
 | 2026-12-14 | Claude | Added report/ LaTeX skeleton (section headings only, empty APA bibliography) and rule 8 to AGENTS.md. |
 | 2026-12-15 | Claude | Switched report bibliography from biblatex-apa/biber to apacite with the standard bibtex program. |
+| 2026-12-15 | Claude | Merged team-supplied expanded rules into AGENTS.md, adapted from a HiMCM 2017 Problem B template to this repo: kept PR-only workflow, .claude/ taskboard and log, LaTeX report with rule 8, minimal comments. Added docs/ASSUMPTIONS.md and docs/DECISIONS.md. |
