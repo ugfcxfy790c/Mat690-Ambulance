@@ -6,6 +6,7 @@
 - [ ] Read the problem statement and agree on modeling goals.
 
 ## In progress
+- [ ] Hospital location model (`models/hospital/`). Claimed by Claude (claude/wizardly-mayer-rabrtr).
 
 ## Done
 - [x] Set up AGENTS.md, README.md, taskboard, and log.
