@@ -53,9 +53,9 @@ minutes of zones 2, 3, 4, and 6; zone 5 takes 10 minutes and zone 1 takes 12.
 
 - **Objective (A9):** under A1, coverage, mean time, and longest time all pick
   zone 3, so the choice does not depend on which of the three is used.
-- **Reading of Table 1 (A1, open question Q1):** with the reverse reading,
-  zone 2 is best by coverage (160,000) and zone 1 by mean time (9.22 min). The
-  hospital site depends on Q1.
+- **Reading of Table 1 (A1):** with the reverse reading, zone 2 would be best
+  by coverage (160,000) and zone 1 by mean time (9.22 min), so the hospital
+  site depends on A1.
 - Every candidate zone is listed above and in `results/hospital_sites.csv`, so
   goal 4 can be rerun with any hospital site if the team prefers a different
   one.

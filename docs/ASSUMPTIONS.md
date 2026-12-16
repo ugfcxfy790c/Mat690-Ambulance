@@ -2,8 +2,8 @@
 
 Every assumption and modeling decision, numbered A1, A2, ..., each with a justification. See `AGENTS.md`.
 
-**A1. An ambulance posted in zone $i$ reaches zone $j$ in $t_{ij}$, the entry in row $i$, column $j$ of Table 1.**
-Justification: Table 1's caption reads "travel times from Zone i to Zone j", with rows labeled by zone $i$, and an ambulance travels from its post to the call. Table 1 is not symmetric, so the reverse reading gives different answers for 1 and 2 ambulances (see `models/coverage/README.md`). Open question for the team.
+**A1. Travel times in Table 1 are from the zone in the row to the zone in the column: $t_{ij}$, in row $i$ and column $j$, is the time from zone $i$ to zone $j$.**
+Justification: team decision (see `DECISIONS.md`), consistent with Table 1's caption, "travel times from Zone i to Zone j", whose rows are labeled by zone $i$. Table 1 is not symmetric, so the reverse reading would give different answers for 1 and 2 ambulances and for the hospital site; those results are kept as a sensitivity check in `models/coverage/README.md` and `models/hospital/README.md`.
 
 **A2. A resident is covered if travel time is at most 8 minutes, including exactly 8.**
 **Unverified.** The problem says "within 8 minutes" without saying whether the limit is included. Sensitivity: with 8 excluded, the best 2-ambulance coverage falls from 270,000 to 220,000 (row reading). Open question for the team.
