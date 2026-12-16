@@ -13,7 +13,7 @@ agreement.
 | 1 | Best posts for 3 ambulances; uncovered people | Coverage model | Done; tie-breaker open (Q3) |
 | 2 | Best posts for 2 ambulances; uncovered people | Coverage model | Done; depends on Q2, Q4 |
 | 3 | Best post for 1 ambulance; uncovered people | Coverage model | Done; depends on Q2, Q4 |
-| 4 | Can the ESC handle a catastrophic event? How do counties plan for one? | Hospital location model; capacity model (*proposed*) | Hospital site done; capacity model not started |
+| 4 | Can the ESC handle a catastrophic event? How do counties plan for one? | Hospital location model; triage and transport model (*proposed*) | Hospital site done; triage model planned (tasks 4a-4k) |
 
 ## Goals 1-3: coverage model
 
@@ -40,19 +40,70 @@ Open before these results are final:
 
 ## Goal 4: catastrophic event (*proposed*)
 
-The question is about capacity (how many patients, how fast), not about which
-zones can be reached, so it needs a separate model.
+**Objective (team):** for a single event with many patients, choose the order in
+which the three ambulances carry patients to the hospital so that the expected
+number of survivors is as large as possible. The most severe patients go
+first, unless they cannot be saved in time anyway.
 
-1. Define the event: number of patients and location. The hospital is placed
-   by the [hospital location model](../models/hospital/README.md): zone 3
-   under A1 (A8, A9).
-2. Estimate the time for three ambulances to transport all patients, using
-   round trips from Table 1.
-3. Compare that with what the ESC could reasonably promise, and note how
-   many people elsewhere in the county are left without coverage meanwhile.
-4. Describe how counties and cities plan for rare large events (for example,
-   mutual aid with neighboring counties), using a small number of cited
-   general sources. No sources about this contest problem (`AGENTS.md`, rule 1).
+### Model outline
+
+- **Event.** $N$ patients in event zone $e$. The hospital is in zone 3
+  ([hospital location model](../models/hospital/README.md), A8, A9).
+  Ambulances start from a 3-ambulance placement from goal 1.
+- **Severity classes.** Patients fall into classes $k = 1, \dots, K$ (for
+  example, triage categories), with fraction $f_k$ of patients in class $k$.
+- **Survival.** For class $k$, $S_k(t)$ is the probability of surviving if
+  hospital care starts $t$ minutes after the event. A paramedic can stabilize
+  a patient, which takes $\tau_k$ minutes and changes the curve to
+  $S_k^{\text{stab}}(t)$ (for example, a longer time window). Start with the
+  simplest form: survival probability $p_k$ if care starts before a deadline
+  $D_k$ ($D_k^{\text{stab}}$ once stabilized), and near zero after it. Use a
+  smooth curve only if the step form demonstrably fails (`AGENTS.md`, rule 4).
+- **Ambulances.** Each ambulance carries the maximum load of $c$ patients and
+  $m$ paramedics (team assumption). Each trip: drive to the event zone, load
+  and stabilize, drive to the hospital, unload, return (times from Table 1).
+- **Urgency score.** For patient $i$, the expected survival gained by taking
+  them on this trip instead of the next one:
+  $u_i = S_i(t_{\text{this}}) - S_i(t_{\text{next}})$. A patient who cannot
+  reach care before their deadline, or who will survive either way, has
+  $u_i \approx 0$ and waits. This gives "severe first, but not if impossible
+  to save".
+- **Policy.** On each trip, load the $c$ patients with the largest $u_i$.
+  Compare with two simple baselines: most severe first, and first come first
+  served.
+- **Output.** Expected survivors $E = \sum_i S_i(t_i)$, where $t_i$ is when
+  patient $i$ reaches the hospital; survivors by class; time to clear the
+  scene; and how many residents elsewhere are left without 8-minute coverage
+  while all three ambulances are busy.
+
+### Data to find
+
+Small, targeted, cited general sources only (`AGENTS.md`, rules 1 and 5). No
+sources about this contest problem.
+
+1. Triage categories used in mass-casualty incidents, and the fraction of
+   patients in each ($f_k$).
+2. Survival probability against time to hospital care for each category
+   ($p_k$, $D_k$).
+3. How paramedic stabilization changes those numbers, and how long it takes
+   ($\tau_k$, $D_k^{\text{stab}}$).
+4. Patients and paramedics per ambulance at maximum load ($c$, $m$).
+5. Time to load patients at the scene and unload at the hospital.
+6. How counties and cities plan for rare large events (for example, mutual
+   aid with neighboring counties, surge plans), for the second half of goal 4.
+
+### Tasks
+
+Tracked in [`.claude/TASKBOARD.md`](../.claude/TASKBOARD.md) as 4a-4k.
+
+### Open questions
+
+- **Q5.** Do paramedics stay at the scene to stabilize waiting patients, or
+  ride with their ambulance?
+- **Q6.** Event size and location: one scenario, or a range of $N$ and every
+  event zone?
+- **Q7.** Which 3-ambulance placement do the ambulances start from? This
+  depends on the tie-breaker (Q3).
 
 ## Goal 5: memo (omitted)
 
@@ -67,7 +118,7 @@ prose (`AGENTS.md`, rule 8).
 | Report section | Content from |
 |---|---|
 | Assumptions | [`ASSUMPTIONS.md`](ASSUMPTIONS.md) |
-| Model | Coverage model; hospital location model; capacity model |
+| Model | Coverage model; hospital location model; triage and transport model |
 | Results | Goals 1-3 |
 | Catastrophic Event | Goal 4 |
 
