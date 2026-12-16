@@ -13,3 +13,4 @@
 | 2026-12-16 | Claude | Omitted the memo (goal 5) at the team's request: removed it from docs/PLAN.md, the taskboard, and the report (08_memo.tex); recorded the decision in docs/DECISIONS.md. |
 | 2026-12-16 | Claude | Hospital location model at the team's request: models/hospital/ (script, README, results CSV), A8-A9 in docs/ASSUMPTIONS.md, docs/PLAN.md goal 4 updated, README entry. Zone 3 is best under A1. |
 | 2026-12-16 | Claude | Recorded the team's decision that Table 1 runs from the row zone to the column zone: reworded A1 in docs/ASSUMPTIONS.md, added it to docs/DECISIONS.md, closed Q1 in the taskboard and plan, updated the coverage and hospital READMEs. Added to PR 8 because the session can push only to one branch. |
+| 2026-12-16 | Claude | Planned goal 4 at the team's request (no model built): rewrote the goal 4 section of docs/PLAN.md (objective, model outline, data to find, open questions Q5-Q7) and added tasks 4a-4k to the taskboard. |
