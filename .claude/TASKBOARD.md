@@ -6,7 +6,6 @@
 - [ ] Read the problem statement and agree on modeling goals.
 
 ## In progress
-- [ ] Hospital location model (`models/hospital/`). Claimed by Claude (claude/wizardly-mayer-rabrtr).
 
 ## Done
 - [x] Set up AGENTS.md, README.md, taskboard, and log.
@@ -18,6 +17,7 @@
 - [x] Coverage model for goals 1-3 (`models/coverage/`), assumptions A1-A7, and open questions.
 - [x] Plan outline for human readers (`docs/PLAN.md`).
 - [x] Omit the memo (goal 5): removed from the plan, taskboard, and report.
+- [x] Hospital location model (`models/hospital/`), assumptions A8-A9.
 
 ## Open questions
 - Q1 (A1). Which way should Table 1 be read: row = ambulance's post, or column = ambulance's post? The answers for 1 and 2 ambulances differ.

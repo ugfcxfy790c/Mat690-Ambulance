@@ -22,3 +22,9 @@ Justification: the problem handles unavailable ambulances by reducing the number
 
 **A7. Optimal placements are found by checking every set of station zones.**
 Justification: there are only 41 sets (20 + 15 + 6), so checking all of them is fast and gives the exact optimum. It is simpler than any optimization algorithm.
+
+**A8. The county has one hospital, with enough capacity for all patients, located in the zone that ambulances reach fastest from the rest of the county.**
+**Unverified.** The problem gives no hospital, but goal 4 needs a place to take patients. Locating it with the model gives the best case for the ESC, so goal 4 results are an upper bound on what the ESC can handle. Sensitivity: every candidate zone is scored in `models/hospital/results/hospital_sites.csv`, so goal 4 can be rerun with any site.
+
+**A9. The best hospital zone is the one that puts the most people within 8 minutes of the hospital.**
+Justification: this reuses the coverage objective from goals 1-3. Under A1, the population-weighted mean travel time and the longest travel time pick the same zone (zone 3), so the result does not depend on which of these objectives is used.

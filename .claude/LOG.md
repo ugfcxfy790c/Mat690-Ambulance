@@ -11,3 +11,4 @@
 | 2026-12-15 | Claude | Coverage model for goals 1-3: models/coverage/ (script, README, results CSVs), A1-A7 in docs/ASSUMPTIONS.md, open questions Q1-Q4 and new open tasks in TASKBOARD.md, README entry. Used only the problem statement and its tables. |
 | 2026-12-15 | Claude | Added docs/PLAN.md: outline of the approach and status for each goal, with goal 4 marked as proposed. README entry. |
 | 2026-12-16 | Claude | Omitted the memo (goal 5) at the team's request: removed it from docs/PLAN.md, the taskboard, and the report (08_memo.tex); recorded the decision in docs/DECISIONS.md. |
+| 2026-12-16 | Claude | Hospital location model at the team's request: models/hospital/ (script, README, results CSV), A8-A9 in docs/ASSUMPTIONS.md, docs/PLAN.md goal 4 updated, README entry. Zone 3 is best under A1. |
