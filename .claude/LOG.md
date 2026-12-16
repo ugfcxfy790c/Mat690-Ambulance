@@ -10,3 +10,4 @@
 | 2026-12-15 | Claude | Merged team-supplied expanded rules into AGENTS.md, adapted from a HiMCM 2017 Problem B template to this repo: kept PR-only workflow, .claude/ taskboard and log, LaTeX report with rule 8, minimal comments. Added docs/ASSUMPTIONS.md and docs/DECISIONS.md. |
 | 2026-12-15 | Claude | Coverage model for goals 1-3: models/coverage/ (script, README, results CSVs), A1-A7 in docs/ASSUMPTIONS.md, open questions Q1-Q4 and new open tasks in TASKBOARD.md, README entry. Used only the problem statement and its tables. |
 | 2026-12-15 | Claude | Added docs/PLAN.md: outline of the approach and status for each goal, with goal 4 marked as proposed. README entry. |
+| 2026-12-16 | Claude | Omitted the memo (goal 5) at the team's request: removed it from docs/PLAN.md, the taskboard, and the report (08_memo.tex); recorded the decision in docs/DECISIONS.md. |
