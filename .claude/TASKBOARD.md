@@ -7,6 +7,7 @@
 - [ ] Read the problem statement and agree on modeling goals.
 
 ## In progress
+- [ ] Remove the memo (goal 5) from the plan. Claimed by Claude (claude/wizardly-mayer-rabrtr).
 
 ## Done
 - [x] Set up AGENTS.md, README.md, taskboard, and log.
