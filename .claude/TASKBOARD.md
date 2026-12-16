@@ -17,9 +17,10 @@
 - [x] Coverage model for goals 1-3 (`models/coverage/`), assumptions A1-A7, and open questions.
 - [x] Plan outline for human readers (`docs/PLAN.md`).
 - [x] Omit the memo (goal 5): removed from the plan, taskboard, and report.
+- [x] Hospital location model (`models/hospital/`), assumptions A8-A9.
+- [x] Record the team's decision on reading Table 1 (row = origin, column = destination) as A1; close Q1.
 
 ## Open questions
-- Q1 (A1). Which way should Table 1 be read: row = ambulance's post, or column = ambulance's post? The answers for 1 and 2 ambulances differ.
 - Q2 (A2). Does a travel time of exactly 8 minutes count as "within 8 minutes"? It changes 2-ambulance coverage by 50,000 people.
 - Q3. Eleven 3-ambulance placements cover everyone. Which tie-breaker should pick among them: backup coverage (people covered by two or more ambulances), robustness to added delay, shorter response times (for example, a survival function), or something else?
 - Q4. For goals 2 and 3, do the remaining ambulances move to new posts, or stay where they were in the 3-ambulance plan?

@@ -8,9 +8,10 @@ of `problem/problem_statement.md`).
 
 ## Assumptions and decisions
 
-A1-A7 in `docs/ASSUMPTIONS.md`. A1 (how to read Table 1) and A2 (whether exactly
-8 minutes counts) are open questions for the team; results for the other
-readings are given below.
+A1-A7 in `docs/ASSUMPTIONS.md`. A1 (Table 1 runs from the row zone to the
+column zone) is a team decision. A2 (whether exactly 8 minutes counts) is an
+open question for the team. Results for the other readings are given below as
+a sensitivity check.
 
 ## Variables
 
@@ -72,7 +73,8 @@ reverse. $d$ is the delay added to every travel time.
 
 Full results, including every tied set, are in `results/optimal_placements.csv`.
 
-- The reading of Table 1 (A1) changes the answer for 1 and 2 ambulances.
+- The reverse reading of Table 1 would change the answer for 1 and 2
+  ambulances, so A1 matters.
 - Whether exactly 8 minutes counts (A2) changes 2-ambulance coverage by 50,000
   people, because zones 1 and 2 are exactly 8 minutes apart.
 - Under the row reading, {1, 2, 5} is the only 3-ambulance set that still

@@ -11,9 +11,9 @@ agreement.
 | Goal | Question | Approach | Status |
 |---|---|---|---|
 | 1 | Best posts for 3 ambulances; uncovered people | Coverage model | Done; tie-breaker open (Q3) |
-| 2 | Best posts for 2 ambulances; uncovered people | Coverage model | Done; depends on Q1, Q2, Q4 |
-| 3 | Best post for 1 ambulance; uncovered people | Coverage model | Done; depends on Q1, Q2, Q4 |
-| 4 | Can the ESC handle a catastrophic event? How do counties plan for one? | Capacity model (*proposed*) | Not started |
+| 2 | Best posts for 2 ambulances; uncovered people | Coverage model | Done; depends on Q2, Q4 |
+| 3 | Best post for 1 ambulance; uncovered people | Coverage model | Done; depends on Q2, Q4 |
+| 4 | Can the ESC handle a catastrophic event? How do counties plan for one? | Hospital location model; capacity model (*proposed*) | Hospital site done; capacity model not started |
 
 ## Goals 1-3: coverage model
 
@@ -33,7 +33,6 @@ Base-case results: 3 ambulances cover all 270,000 people (11 tied sets);
 
 Open before these results are final:
 
-- **Q1.** Which way to read Table 1 (row or column = ambulance's post).
 - **Q2.** Whether exactly 8 minutes counts as "within 8 minutes".
 - **Q3.** Which tie-breaker picks among the 11 full-coverage 3-ambulance sets.
 - **Q4.** For goals 2 and 3, whether the remaining ambulances move or stay
@@ -44,8 +43,9 @@ Open before these results are final:
 The question is about capacity (how many patients, how fast), not about which
 zones can be reached, so it needs a separate model.
 
-1. Define the event: number of patients, location, and hospital location
-   (the problem gives no hospital, so this needs an assumption).
+1. Define the event: number of patients and location. The hospital is placed
+   by the [hospital location model](../models/hospital/README.md): zone 3
+   under A1 (A8, A9).
 2. Estimate the time for three ambulances to transport all patients, using
    round trips from Table 1.
 3. Compare that with what the ESC could reasonably promise, and note how
@@ -67,7 +67,7 @@ prose (`AGENTS.md`, rule 8).
 | Report section | Content from |
 |---|---|
 | Assumptions | [`ASSUMPTIONS.md`](ASSUMPTIONS.md) |
-| Model | Coverage model; capacity model |
+| Model | Coverage model; hospital location model; capacity model |
 | Results | Goals 1-3 |
 | Catastrophic Event | Goal 4 |
 
