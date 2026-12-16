@@ -3,11 +3,9 @@
 ## To do
 - [ ] Model goal 4 (catastrophic event): how many patients three ambulances can serve over time.
 - [ ] Choose a tie-breaker among 3-ambulance placements that cover everyone (see open questions).
-- [ ] Write the 1-2 page memo to the ESC (goal 5).
 - [ ] Read the problem statement and agree on modeling goals.
 
 ## In progress
-- [ ] Remove the memo (goal 5) from the plan. Claimed by Claude (claude/wizardly-mayer-rabrtr).
 
 ## Done
 - [x] Set up AGENTS.md, README.md, taskboard, and log.
@@ -18,6 +16,7 @@
 - [x] Merge expanded agent rules into AGENTS.md and add `docs/ASSUMPTIONS.md` and `docs/DECISIONS.md`.
 - [x] Coverage model for goals 1-3 (`models/coverage/`), assumptions A1-A7, and open questions.
 - [x] Plan outline for human readers (`docs/PLAN.md`).
+- [x] Omit the memo (goal 5): removed from the plan, taskboard, and report.
 
 ## Open questions
 - Q1 (A1). Which way should Table 1 be read: row = ambulance's post, or column = ambulance's post? The answers for 1 and 2 ambulances differ.

@@ -14,7 +14,6 @@ agreement.
 | 2 | Best posts for 2 ambulances; uncovered people | Coverage model | Done; depends on Q1, Q2, Q4 |
 | 3 | Best post for 1 ambulance; uncovered people | Coverage model | Done; depends on Q1, Q2, Q4 |
 | 4 | Can the ESC handle a catastrophic event? How do counties plan for one? | Capacity model (*proposed*) | Not started |
-| 5 | 1-2 page non-technical memo to the ESC | Written by the team | Not started |
 
 ## Goals 1-3: coverage model
 
@@ -55,9 +54,9 @@ zones can be reached, so it needs a separate model.
    mutual aid with neighboring counties), using a small number of cited
    general sources. No sources about this contest problem (`AGENTS.md`, rule 1).
 
-## Goal 5: memo to the ESC
+## Goal 5: memo (omitted)
 
-Written by the team in plain language, from the final results of goals 1-4.
+The team decided to omit the memo; see [`DECISIONS.md`](DECISIONS.md).
 
 ## Report
 
@@ -71,7 +70,6 @@ prose (`AGENTS.md`, rule 8).
 | Model | Coverage model; capacity model |
 | Results | Goals 1-3 |
 | Catastrophic Event | Goal 4 |
-| Memo | Goal 5 |
 
 ## Where things are tracked
 
