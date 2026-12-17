@@ -10,7 +10,7 @@ agreement.
 
 | Goal | Question | Approach | Status |
 |---|---|---|---|
-| 1 | Best posts for 3 ambulances; uncovered people | Coverage model | Done; tie-breaker open (Q3) |
+| 1 | Best posts for 3 ambulances; uncovered people | Coverage model | Done: zones 1, 2, 5 |
 | 2 | Best posts for 2 ambulances; uncovered people | Coverage model | Done; depends on Q2, Q4 |
 | 3 | Best post for 1 ambulance; uncovered people | Coverage model | Done; depends on Q2, Q4 |
 | 4 | Can the ESC handle a catastrophic event? How do counties plan for one? | Hospital location model; triage and transport model (*proposed*) | Hospital site done; triage model planned (tasks 4a-4k) |
@@ -24,17 +24,18 @@ Where: [`models/coverage/`](../models/coverage/README.md).
 2. For every possible set of 3, 2, or 1 posts, count the people within 8
    minutes of at least one post.
 3. Keep the sets that cover the most people; report who is left uncovered.
+   Break ties by the lowest average response time (A10).
 4. Check how the answer changes with the reading of Table 1, whether exactly 8
    minutes counts, and 1-2 minutes of added delay.
 
-Base-case results: 3 ambulances cover all 270,000 people (11 tied sets);
+Base-case results: 3 ambulances at zones 1, 2, and 5 cover all 270,000 people
+(chosen from 11 tied sets by average response time, 2.37 min);
 2 ambulances at zones 2 and 5 cover all 270,000; 1 ambulance at zone 2 covers
 160,000 and leaves 110,000 uncovered.
 
 Open before these results are final:
 
 - **Q2.** Whether exactly 8 minutes counts as "within 8 minutes".
-- **Q3.** Which tie-breaker picks among the 11 full-coverage 3-ambulance sets.
 - **Q4.** For goals 2 and 3, whether the remaining ambulances move or stay
   where the 3-ambulance plan put them.
 
@@ -49,7 +50,8 @@ first, unless they cannot be saved in time anyway.
 
 - **Event.** $N$ patients in event zone $e$. The hospital is in zone 3
   ([hospital location model](../models/hospital/README.md), A8, A9).
-  Ambulances start from a 3-ambulance placement from goal 1.
+  Ambulances start from the goal 1 stations, zones 1, 2, and 5, since
+  stations are built before the disaster (team decision).
 - **Severity classes.** Patients fall into classes $k = 1, \dots, K$ (for
   example, triage categories), with fraction $f_k$ of patients in class $k$.
 - **Survival.** For class $k$, $S_k(t)$ is the probability of surviving if
@@ -152,8 +154,6 @@ Tracked in [`.claude/TASKBOARD.md`](../.claude/TASKBOARD.md) as 4a-4k.
 
 - **Q6.** Event size and location: one scenario, or a range of $N$ and every
   event zone?
-- **Q7.** Which 3-ambulance placement do the ambulances start from? This
-  depends on the tie-breaker (Q3).
 - **Q8.** Which survival model: continuous severity (Option A) or time windows
   (Option B)? See "Survival model: two options".
 

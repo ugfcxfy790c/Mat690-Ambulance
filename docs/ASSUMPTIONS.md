@@ -28,3 +28,6 @@ Justification: there are only 41 sets (20 + 15 + 6), so checking all of them is 
 
 **A9. The best hospital zone is the one that puts the most people within 8 minutes of the hospital.**
 Justification: this reuses the coverage objective from goals 1-3. Under A1, the population-weighted mean travel time and the longest travel time pick the same zone (zone 3), so the result does not depend on which of these objectives is used.
+
+**A10. When several placements cover the same largest number of people, the one with the lowest population-weighted mean response time is chosen.**
+Justification: team decision (see `DECISIONS.md`). Coverage alone leaves 11 tied 3-ambulance placements. Sensitivity: under every reading of A2 and with 1-2 minutes of added delay, {1, 2, 5} is the only optimal placement anyway, so the 3-ambulance choice does not depend on this tie-breaker.
