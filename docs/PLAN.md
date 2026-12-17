@@ -59,6 +59,8 @@ first, unless they cannot be saved in time anyway.
   simplest form: survival probability $p_k$ if care starts before a deadline
   $D_k$ ($D_k^{\text{stab}}$ once stabilized), and near zero after it. Use a
   smooth curve only if the step form demonstrably fails (`AGENTS.md`, rule 4).
+  Two options are compared under "Survival model: two options" below; the
+  team has not chosen yet (Q8).
 - **Ambulances and paramedics (team decision, `DECISIONS.md`).** An
   ambulance cannot be full of paramedics and full of patients at once. Each
   ambulance first arrives at the scene carrying its maximum load of $m$
@@ -81,6 +83,43 @@ first, unless they cannot be saved in time anyway.
   patient $i$ reaches the hospital; survivors by class; time to clear the
   scene; and how many residents elsewhere are left without 8-minute coverage
   while all three ambulances are busy.
+
+### Survival model: two options
+
+Notes for the team and for agents. Neither option is decided (Q8).
+
+**Option A: continuous severity (team's original idea).** Each disaster type
+has a normal distribution of severity, $s_i \sim \mathcal{N}(\mu_{\text{type}},
+\sigma_{\text{type}}^2)$, truncated to a valid range. Severity sets the
+parameters of an exponential survival curve for each patient, for example
+$S_i(t) = A(s_i)\, e^{-\lambda(s_i)\, t}$, where $A$ is the chance of
+surviving with immediate care and $\lambda$ is how fast that chance falls
+(per minute). Stabilization lowers $\lambda$. The urgency score is the
+expected survival gained by going now rather than one trip later.
+
+**Option B: time windows (deadlines).** Patients fall into a few classes with
+fractions $f_k$. A patient in class $k$ survives if they reach the hospital
+before deadline $D_k$ ($D_k^{\text{stab}}$ once stabilized), and does not
+otherwise. If the survival probability before the deadline is 1, the
+objective becomes simply the number of patients delivered before their
+deadlines, with no probabilities.
+
+| | Option A: continuous severity | Option B: time windows |
+|---|---|---|
+| What is maximized | Expected survivors, $\sum_i S_i(t_i)$ | Patients delivered before their deadline (expected survivors if $p_k < 1$) |
+| "Impossible to save" | Not automatic: an exponential never reaches zero, so no patient is ever written off. If only the amplitude $A$ depends on severity and $\lambda$ is shared, every patient's chance falls by the same fraction per minute, so the order never changes and late severe patients are never skipped. Severity must also set $\lambda$ for this to work | Built in: if the next possible arrival is after $D_k$, the patient cannot be saved and is skipped |
+| Stabilization | Lowers $\lambda$ (or raises $A$) | Moves the deadline later ($D_k \to D_k^{\text{stab}}$) |
+| Disaster type | Sets $\mu$ and $\sigma$ | Sets the class fractions $f_k$, so the idea of disaster types still fits |
+| Parameters to source | $\mu, \sigma$ per disaster type, and how severity maps to $A$ and $\lambda$; hard to find in general sources | $f_k$ and $D_k$ per class; triage categories are usually described this way |
+| Loading logic | Compare expected gains; any order may be best, so the greedy rule needs checking against trying every order | Feasibility check per patient (can they still make the deadline?), then most urgent feasible first |
+| Randomness | Patients are drawn at random, so results are averages over many simulated events | Deterministic for given $N$ and $f_k$; no simulation needed |
+| Weak points | More parameters, each an assumption to justify; results depend on the curve shape | Cliff edge: one minute late counts as a death, so results can jump when a time changes; sensitivity checks on $D_k$ are essential |
+| Rule 4 (simplest model) | Use only if Option B demonstrably fails a stated goal | Simpler; the default starting point |
+
+**How they relate.** Option B is the limit of Option A when survival falls very
+steeply near a deadline: a step instead of a smooth curve. A middle ground is
+Option B with $p_k < 1$ (a fixed chance of survival before the deadline), which
+keeps the simple loading logic while still reporting expected survivors.
 
 ### Data to find
 
@@ -110,6 +149,8 @@ Tracked in [`.claude/TASKBOARD.md`](../.claude/TASKBOARD.md) as 4a-4k.
   event zone?
 - **Q7.** Which 3-ambulance placement do the ambulances start from? This
   depends on the tie-breaker (Q3).
+- **Q8.** Which survival model: continuous severity (Option A) or time windows
+  (Option B)? See "Survival model: two options".
 
 ## Goal 5: memo (omitted)
 
