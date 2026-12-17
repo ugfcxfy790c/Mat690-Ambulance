@@ -37,6 +37,13 @@ def covered_zones(times, stations, direction, strict, delay):
     return zones
 
 
+def mean_time(times, pop, stations, direction, delay):
+    """Population-weighted mean minutes from the nearest station to each zone."""
+    total = sum(pop)
+    return sum(pop[z] * (min(travel(times, s, z, direction) for s in stations) + delay)
+               for z in range(len(times))) / total
+
+
 def best_placements(times, pop, k, direction, strict, delay):
     """All k-station sets reaching the most people, and that number."""
     best, winners = -1, []
@@ -82,13 +89,17 @@ def main():
             for delay in DELAYS:
                 for k in [3, 2, 1]:
                     best, winners = best_placements(times, pop, k, direction, strict, delay)
-                    for stations in winners:
+                    winners.sort(key=lambda st: mean_time(times, pop, st, direction, delay))
+                    for rank, stations in enumerate(winners):
                         zones = covered_zones(times, stations, direction, strict, delay)
+                        mt = mean_time(times, pop, stations, direction, delay)
                         rows.append([direction, "<" if strict else "<=", delay, k,
-                                     label(stations), label(zones), best, total - best])
+                                     label(stations), label(zones), best, total - best,
+                                     round(mt, 3), rank == 0])
     write_csv("optimal_placements.csv",
               ["direction", "threshold", "added_delay_min", "ambulances", "station_zones",
-               "zones_covered", "population_covered", "population_uncovered"], rows)
+               "zones_covered", "population_covered", "population_uncovered",
+               "mean_response_time_min", "chosen"], rows)
 
 
 if __name__ == "__main__":
