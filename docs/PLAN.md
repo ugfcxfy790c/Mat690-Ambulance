@@ -59,9 +59,15 @@ first, unless they cannot be saved in time anyway.
   simplest form: survival probability $p_k$ if care starts before a deadline
   $D_k$ ($D_k^{\text{stab}}$ once stabilized), and near zero after it. Use a
   smooth curve only if the step form demonstrably fails (`AGENTS.md`, rule 4).
-- **Ambulances.** Each ambulance carries the maximum load of $c$ patients and
-  $m$ paramedics (team assumption). Each trip: drive to the event zone, load
-  and stabilize, drive to the hospital, unload, return (times from Table 1).
+- **Ambulances and paramedics (team decision, `DECISIONS.md`).** An
+  ambulance cannot be full of paramedics and full of patients at once. Each
+  ambulance first arrives at the scene carrying its maximum load of $m$
+  paramedics. It leaves for the hospital with its maximum load of $c$ patients
+  plus the $r$ paramedics needed to drive and to care for those patients; the
+  other paramedics stay at the scene. So after all three ambulances arrive,
+  $3(m - r)$ paramedics are at the scene stabilizing waiting patients, one
+  patient at a time each. Each later trip: hospital, back to the scene, load,
+  hospital again (times from Table 1).
 - **Urgency score.** For patient $i$, the expected survival gained by taking
   them on this trip instead of the next one:
   $u_i = S_i(t_{\text{this}}) - S_i(t_{\text{next}})$. A patient who cannot
@@ -87,7 +93,9 @@ sources about this contest problem.
    ($p_k$, $D_k$).
 3. How paramedic stabilization changes those numbers, and how long it takes
    ($\tau_k$, $D_k^{\text{stab}}$).
-4. Patients and paramedics per ambulance at maximum load ($c$, $m$).
+4. Paramedics per ambulance at maximum load ($m$), patients per ambulance at
+   maximum load ($c$), and paramedics needed to drive and care for those
+   patients ($r$).
 5. Time to load patients at the scene and unload at the hospital.
 6. How counties and cities plan for rare large events (for example, mutual
    aid with neighboring counties, surge plans), for the second half of goal 4.
@@ -98,8 +106,6 @@ Tracked in [`.claude/TASKBOARD.md`](../.claude/TASKBOARD.md) as 4a-4k.
 
 ### Open questions
 
-- **Q5.** Do paramedics stay at the scene to stabilize waiting patients, or
-  ride with their ambulance?
 - **Q6.** Event size and location: one scenario, or a range of $N$ and every
   event zone?
 - **Q7.** Which 3-ambulance placement do the ambulances start from? This
