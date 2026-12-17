@@ -17,6 +17,7 @@
 - [ ] Read the problem statement and agree on modeling goals.
 
 ## In progress
+- [ ] Record the paramedic and ambulance-load decisions for goal 4 (Q5). Claimed by Claude (claude/wizardly-mayer-rabrtr).
 
 ## Done
 - [x] Set up AGENTS.md, README.md, taskboard, and log.
