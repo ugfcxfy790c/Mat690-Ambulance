@@ -17,6 +17,7 @@
 - [ ] Read the problem statement and agree on modeling goals.
 
 ## In progress
+- [ ] Apply the tie-breaker (lowest average response time) to the coverage model; record Q3 and Q7 decisions. Claimed by Claude (claude/wizardly-mayer-rabrtr).
 
 ## Done
 - [x] Set up AGENTS.md, README.md, taskboard, and log.
